@@ -37,7 +37,7 @@ const tasks = []; // ändra inte namnet på denna variabel
 const express = require("express");
 const app = express();
 app.use(express.json());
-app.listen(PORT, () => console.log("servern körs på port ${PORT}"));
+app.listen(PORT, () => console.log("servern körs på port " + PORT));
 
 /* ** Uppgift 2:
  * Skapa endpointen GET /tasks.
