@@ -39,25 +39,12 @@ const app = express();
 app.use(express.json());
 app.listen(PORT, () => console.log("servern körs på port " + PORT));
 
-/* ** Uppgift 2:
- * Skapa endpointen GET /tasks.
- * Svaret ska bestå av hela tasks-arrayen, dvs. *alla* tasks.
- *
- * Skriv din kod här nedanför: ** */
+/*uppgift 2*/
+app.get("/tasks", (req, res) =>{
+  res.json(tasks);
+});
 
-/* ** Uppgift 3:
- * Skapa endpointen POST /tasks. Den ska simulera att en ny uppgift (task) skapas,
- * genom att lägga till den i tasks-arrayen.
- * En task ska ha:
- *  - id: unikt, genereras med hjälpfunktionen nextId()
- *  - title: skickas av användaren, obligatorisk
- *  - dueDate: skickas av användaren
- *  - done: om uppgiften är klar eller inte (en nyskapad uppgift är inte klar)
- * Om indata är ofullständig (t.ex. title saknas) ska servern svara med en lämplig felkod.
- * Annars ska servern svara med den skapade uppgiften och en statuskod som visar att något har skapats.
- *
- * Skriv din kod här nedanför: ** */
-
+/*uppgift 3*/
 app.post("/tasks", (req, res) => {
   const { title, dueDate } = req.body;
   if (!title) {
@@ -74,3 +61,12 @@ app.post("/tasks", (req, res) => {
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
  *
  * Skriv din kod här nedanför: ** */
+app.get("/tasks/:id", (req, res) => {
+  const task = tasks.find((t) => t.id === req.params.id);
+  if(!task){
+    return res.status(404).json({ error: "Task hittades inte"});
+  }
+  res.json(task);
+});
+ 
+  
